@@ -1,0 +1,7 @@
+{
+  "name": "frasesApp",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
