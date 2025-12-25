@@ -1,20 +1,43 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Trivia Game</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+  <!-- CATEGORÍA Y DIFICULTAD -->
+  <h2 *ngIf="pregunta">
+    {{ pregunta.category }}
+  </h2>
+  <p *ngIf="pregunta">
+    Dificultad: {{ pregunta.difficulty }}
+  </p>
+
+  <!-- PREGUNTA -->
+  <h3 *ngIf="pregunta" [innerHTML]="pregunta.question"></h3>
+
+  <!-- BOTONES DE RESPUESTA -->
+  <ion-button
+    *ngFor="let r of respuestas"
+    expand="block"
+    [disabled]="respondido"
+    (click)="responder(r)">
+    {{ r }}
+  </ion-button>
+
+  <!-- MENSAJE DE RESULTADO -->
+  <div *ngIf="mensaje" style="margin-top: 16px;">
+    <strong>{{ mensaje }}</strong>
   </div>
+
+  <!-- NUEVA PREGUNTA -->
+  <ion-button
+    expand="block"
+    color="success"
+    style="margin-top: 20px;"
+    (click)="cargarPregunta()">
+    🔄 Nueva Pregunta
+  </ion-button>
+
 </ion-content>
